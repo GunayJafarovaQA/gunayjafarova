@@ -15,7 +15,13 @@ public class CashLoanCalculatorTest extends BaseTest {
         home.open();
         home.goToCashLoan();
 
+        CashLoanPage cashLoan = new CashLoanPage(driver);
+        cashLoan.setAmount(5050);
+        cashLoan.setPeriod(10);
+        cashLoan.setInterestRate(5);
 
+        String actual = cashLoan.getMonthlyPayment();
+        System.out.println("Test1 actual: " + actual);
 
         Assert.assertTrue(actual.contains("530.57"),
                 "Aylıq ödəniş 530.57 AZN olmalı idi, faktiki: " + actual);
@@ -28,9 +34,14 @@ public class CashLoanCalculatorTest extends BaseTest {
         home.open();
         home.goToCashLoan();
 
+        CashLoanPage cashLoan = new CashLoanPage(driver);
+        cashLoan.setAmount(10000);
+        cashLoan.setPeriod(24);
+        cashLoan.setInterestRate(12);
 
+        String actual = cashLoan.getMonthlyPayment();
+        System.out.println("Test2 actual: " + actual);
 
-        // TODO: testi 1 dəfə işlət, actual dəyəri götür və "EXPECTED" yerinə qoy
         String expected = "EXPECTED";
         Assert.assertTrue(actual.contains(expected),
                 "Aylıq ödəniş " + expected + " AZN olmalı idi, faktiki: " + actual);
@@ -43,9 +54,14 @@ public class CashLoanCalculatorTest extends BaseTest {
         home.open();
         home.goToCashLoan();
 
+        CashLoanPage cashLoan = new CashLoanPage(driver);
+        cashLoan.setAmount(2000);
+        cashLoan.setPeriod(6);
+        cashLoan.setInterestRate(8);
 
+        String actual = cashLoan.getMonthlyPayment();
+        System.out.println("Test3 actual: " + actual);
 
-        // TODO: testi 1 dəfə işlət, actual dəyəri götür və "EXPECTED" yerinə qoy
         String expected = "EXPECTED";
         Assert.assertTrue(actual.contains(expected),
                 "Aylıq ödəniş " + expected + " AZN olmalı idi, faktiki: " + actual);

@@ -20,7 +20,7 @@ public class CashLoanPage extends BasePage {
 
     // "Aylıq kredit ödənişi" label-inden sonraki AZN meblegi
     private final By monthlyPayment = By.xpath(
-        "//p[normalize-space()='Aylıq kredit ödənişi']/following::p[contains(., 'AZN')][1]"
+            "//p[normalize-space()='Aylıq kredit ödənişi']/following::p[contains(., 'AZN')][1]"
     );
 
     public CashLoanPage(WebDriver driver) {
@@ -45,7 +45,6 @@ public class CashLoanPage extends BasePage {
     }
 
     public String getMonthlyPayment() {
-        // Aylıq odenis elementi ekranın üst tərəfindədir — ora scroll edek
         WebElement el = wait.until(ExpectedConditions.presenceOfElementLocated(monthlyPayment));
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block:'center'});", el);
         return el.getText().trim();
@@ -53,20 +52,17 @@ public class CashLoanPage extends BasePage {
 
     // Slider-i ARROW deyerlerle targete catdıriq
     private void setSliderValue(int index, double target) {
-        // Chakra slider-leri yuklenene qeder gozle (SPA render lazımdır)
         wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(sliderThumbs, 2));
         List<WebElement> thumbs = driver.findElements(sliderThumbs);
         WebElement slider = thumbs.get(index);
 
         JavascriptExecutor js = (JavascriptExecutor) driver;
-        // Slider-i ekranın ortasına scroll et + focus ver (click yerine JS focus daha etibarlıdır)
         js.executeScript("arguments[0].scrollIntoView({block:'center', inline:'center'});", slider);
         js.executeScript("arguments[0].focus();", slider);
 
         Actions actions = new Actions(driver);
         double currentValue = getSliderValue(slider);
 
-        // hedefe catana kimi saga ve ya sola oxa baxiriq
         while (currentValue != target) {
             if (currentValue < target) {
                 actions.sendKeys(Keys.ARROW_RIGHT).perform();
@@ -74,12 +70,11 @@ public class CashLoanPage extends BasePage {
                 actions.sendKeys(Keys.ARROW_LEFT).perform();
             }
             double next = getSliderValue(slider);
-            if (next == currentValue) break; // min/max-da ilisib qalmışdır
+            if (next == currentValue) break;
             currentValue = next;
         }
     }
 
-    // Sliderın hazırki valuesun bize versin
     private double getSliderValue(WebElement slider) {
         return Double.parseDouble(slider.getAttribute("aria-valuenow"));
     }
